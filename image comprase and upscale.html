@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ছবিঘর — ইমেজ রূপান্তর, কম্প্রেস ও এনহ্যান্স</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#141416;
+    --bg-soft:#1a1b1e;
+    --panel:#1d1e21;
+    --panel-2:#232427;
+    --border:#2c2d31;
+    --border-soft:#252629;
+    --amber:#e8a33d;
+    --amber-deep:#c97f1e;
+    --teal:#4fb3a9;
+    --red:#d96b5d;
+    --text:#f1ede6;
+    --muted:#93949b;
+    --muted-2:#6b6c72;
+    --radius:10px;
+    --font-display:'Fraunces', serif;
+    --font-body:'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono:'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 600px at 15% -10%, rgba(232,163,61,0.08), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, rgba(79,179,169,0.06), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+
+  ::selection{background:var(--amber); color:#141416;}
+
+  a{color:inherit;}
+
+  .sprockets{
+    display:flex;
+    gap:10px;
+    padding:0 4px;
+  }
+  .sprockets span{
+    width:8px; height:8px; border-radius:2px;
+    background:var(--border);
+    flex-shrink:0;
+  }
+
+  .wrap{max-width:1080px; margin:0 auto; padding:0 24px;}
+
+  /* ---------- header ---------- */
+  header.top{
+    border-bottom:1px solid var(--border-soft);
+    padding:16px 0;
+    position:sticky; top:0;
+    background:rgba(20,20,22,0.85);
+    backdrop-filter:blur(10px);
+    z-index:50;
+  }
+  .top-inner{
+    max-width:1080px; margin:0 auto; padding:0 24px;
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:1.15rem;
+    letter-spacing:0.01em;
+  }
+  .brand-dot{
+    width:10px; height:10px; border-radius:50%;
+    background:var(--amber);
+    box-shadow:0 0 0 3px rgba(232,163,61,0.18), 0 0 14px rgba(232,163,61,0.55);
+  }
+  .top-actions{display:flex; align-items:center; gap:8px;}
+
+  .btn{
+    font-family:var(--font-body);
+    font-weight:600;
+    font-size:0.85rem;
+    border:1px solid var(--border);
+    background:var(--panel);
+    color:var(--text);
+    padding:9px 16px;
+    border-radius:8px;
+    cursor:pointer;
+    transition:border-color .15s ease, transform .1s ease, background .15s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{border-color:var(--amber); background:var(--panel-2);}
+  .btn:active{transform:translateY(1px);}
+  .btn-primary{
+    background:linear-gradient(180deg, var(--amber), var(--amber-deep));
+    color:#1a1204;
+    border:none;
+  }
+  .btn-primary:hover{filter:brightness(1.08); border:none;}
+  .btn-ghost{background:transparent;}
+  .btn-icon{
+    width:36px; height:36px; padding:0;
+    display:flex; align-items:center; justify-content:center;
+    font-size:1rem;
+    border-radius:8px;
+  }
+  .btn-sm{padding:6px 12px; font-size:0.78rem;}
+  .btn[disabled]{opacity:0.4; cursor:not-allowed;}
+  .btn[disabled]:hover{border-color:var(--border); background:var(--panel);}
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:64px 0 40px;
+    text-align:center;
+    position:relative;
+  }
+  .hero .sprockets{justify-content:center; margin-bottom:26px;}
+  .badge{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:var(--font-mono);
+    font-size:0.72rem;
+    letter-spacing:0.03em;
+    color:var(--teal);
+    background:rgba(79,179,169,0.08);
+    border:1px solid rgba(79,179,169,0.25);
+    padding:6px 12px;
+    border-radius:999px;
+    margin-bottom:22px;
+  }
+  .badge::before{
+    content:'';
+    width:6px; height:6px; border-radius:50%;
+    background:var(--teal);
+    box-shadow:0 0 8px var(--teal);
+  }
+  h1.headline{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:clamp(2.4rem, 6vw, 4rem);
+    line-height:1.05;
+    margin:0 0 16px;
+    letter-spacing:-0.01em;
+  }
+  h1.headline em{
+    font-style:normal;
+    color:var(--amber);
+  }
+  .sub{
+    color:var(--muted);
+    font-size:1.05rem;
+    max-width:560px;
+    margin:0 auto;
+  }
+
+  /* ---------- dropzone ---------- */
+  .dropzone-wrap{padding:36px 0 8px;}
+  .dropzone{
+    border:1.5px dashed var(--border);
+    border-radius:var(--radius);
+    background:var(--bg-soft);
+    padding:52px 24px;
+    text-align:center;
+    cursor:pointer;
+    transition:border-color .15s ease, background .15s ease;
+    position:relative;
+  }
+  .dropzone:hover, .dropzone.drag{
+    border-color:var(--amber);
+    background:rgba(232,163,61,0.04);
+  }
+  .dropzone .icon{
+    width:46px; height:46px;
+    margin:0 auto 16px;
+    border-radius:50%;
+    background:var(--panel);
+    border:1px solid var(--border);
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.3rem;
+  }
+  .dropzone p{margin:0; color:var(--text); font-weight:600;}
+  .dropzone .hint{color:var(--muted-2); font-size:0.82rem; margin-top:6px; font-family:var(--font-mono);}
+  input[type=file]{display:none;}
+
+  /* ---------- toolbar ---------- */
+  .toolbar{
+    display:flex; align-items:center; justify-content:space-between;
+    flex-wrap:wrap; gap:10px;
+    padding:22px 0 6px;
+  }
+  .toolbar-left{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+  .toolbar .count{font-family:var(--font-mono); font-size:0.8rem; color:var(--muted);}
+
+  select.mini{
+    font-family:var(--font-body); font-size:0.82rem; font-weight:600;
+    background:var(--panel); color:var(--text);
+    border:1px solid var(--border); border-radius:8px;
+    padding:8px 10px;
+  }
+
+  /* ---------- cards ---------- */
+  .cards{display:flex; flex-direction:column; gap:14px; padding:18px 0 60px;}
+  .card{
+    border:1px solid var(--border-soft);
+    background:var(--panel);
+    border-radius:var(--radius);
+    overflow:hidden;
+  }
+  .card-top{
+    display:flex; gap:16px; padding:16px;
+    border-bottom:1px solid var(--border-soft);
+  }
+  .thumb{
+    width:84px; height:84px; flex-shrink:0;
+    border-radius:8px; overflow:hidden;
+    background:repeating-conic-gradient(#232427 0% 25%, #1d1e21 0% 50%) 50% / 14px 14px;
+    border:1px solid var(--border-soft);
+    position:relative;
+  }
+  .thumb img{width:100%; height:100%; object-fit:cover; display:block;}
+  .card-info{flex:1; min-width:0;}
+  .card-info .name{
+    font-weight:600; font-size:0.92rem;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .meta-row{
+    display:flex; gap:14px; flex-wrap:wrap;
+    font-family:var(--font-mono); font-size:0.74rem; color:var(--muted);
+    margin-top:8px;
+  }
+  .meta-row .arrow{color:var(--muted-2);}
+  .meta-row .new-size{color:var(--teal); font-weight:500;}
+  .meta-row .saved{color:var(--amber); font-weight:500;}
+  .card-close{
+    background:none; border:none; color:var(--muted-2);
+    cursor:pointer; font-size:1.1rem; align-self:flex-start;
+    padding:2px 6px;
+  }
+  .card-close:hover{color:var(--red);}
+
+  .card-body{
+    padding:16px; display:grid;
+    grid-template-columns:1fr 1fr; gap:18px 28px;
+  }
+  @media (max-width:640px){ .card-body{grid-template-columns:1fr;} .card-top{flex-wrap:wrap;} }
+
+  .field{display:flex; flex-direction:column; gap:6px;}
+  .field label{
+    font-size:0.72rem; text-transform:uppercase; letter-spacing:0.05em;
+    color:var(--muted); font-weight:600; display:flex; justify-content:space-between;
+  }
+  .field label .val{color:var(--amber); font-family:var(--font-mono); text-transform:none; letter-spacing:0;}
+  .field select, .field input[type=number]{
+    font-family:var(--font-body); font-size:0.86rem;
+    background:var(--panel-2); color:var(--text);
+    border:1px solid var(--border); border-radius:7px;
+    padding:9px 10px;
+  }
+  input[type=range]{
+    -webkit-appearance:none; width:100%; height:4px;
+    background:var(--border); border-radius:2px; outline:none;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none; width:14px; height:14px; border-radius:50%;
+    background:var(--amber); cursor:pointer; border:2px solid #1a1204;
+    box-shadow:0 0 0 1px var(--amber);
+  }
+  input[type=range]::-moz-range-thumb{
+    width:14px; height:14px; border-radius:50%;
+    background:var(--amber); cursor:pointer; border:2px solid #1a1204;
+  }
+  input[type=range]:disabled{opacity:0.35;}
+
+  .section-label{
+    grid-column:1 / -1;
+    font-family:var(--font-mono); font-size:0.72rem; color:var(--muted-2);
+    letter-spacing:0.06em; text-transform:uppercase;
+    padding-top:4px; border-top:1px dashed var(--border-soft);
+    margin-top:2px;
+  }
+  .section-label:first-child{border-top:none; margin-top:0; padding-top:0;}
+
+  .card-actions{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding:12px 16px; border-top:1px solid var(--border-soft);
+    background:var(--bg-soft);
+    flex-wrap:wrap;
+  }
+  .status{font-family:var(--font-mono); font-size:0.75rem; color:var(--muted-2);}
+  .status.ready{color:var(--teal);}
+  .status.busy{color:var(--amber);}
+
+  /* ---------- empty state ---------- */
+  .empty{
+    text-align:center; padding:30px 0; color:var(--muted-2);
+    font-family:var(--font-mono); font-size:0.82rem; display:none;
+  }
+
+  /* ---------- geo section ---------- */
+  .geo-section{
+    border-top:1px solid var(--border-soft);
+    padding:52px 0 60px;
+  }
+  .geo-card{
+    display:flex; align-items:center; justify-content:space-between; gap:20px;
+    background:var(--panel);
+    border:1px solid var(--border-soft);
+    border-radius:var(--radius);
+    padding:26px 28px;
+    flex-wrap:wrap;
+  }
+  .geo-card .left{max-width:520px;}
+  .geo-card h3{
+    font-family:var(--font-display); font-weight:600; margin:0 0 6px; font-size:1.25rem;
+  }
+  .geo-card p{margin:0; color:var(--muted); font-size:0.9rem;}
+  .geo-card .right{display:flex; align-items:center; gap:8px;}
+
+  /* ---------- settings modal ---------- */
+  .modal-backdrop{
+    position:fixed; inset:0; background:rgba(10,10,11,0.6);
+    display:none; align-items:center; justify-content:center; z-index:100;
+    padding:20px;
+  }
+  .modal-backdrop.open{display:flex;}
+  .modal{
+    background:var(--panel); border:1px solid var(--border);
+    border-radius:var(--radius); padding:24px; width:100%; max-width:420px;
+  }
+  .modal h4{font-family:var(--font-display); margin:0 0 14px; font-size:1.1rem;}
+  .modal .field{margin-bottom:14px;}
+  .modal .field input[type=text]{
+    width:100%; font-family:var(--font-body); font-size:0.86rem;
+    background:var(--panel-2); color:var(--text);
+    border:1px solid var(--border); border-radius:7px; padding:9px 10px;
+  }
+  .modal-actions{display:flex; justify-content:flex-end; gap:8px; margin-top:6px;}
+
+  footer{
+    border-top:1px solid var(--border-soft);
+    padding:26px 0 40px;
+    text-align:center;
+    color:var(--muted-2);
+    font-family:var(--font-mono);
+    font-size:0.75rem;
+  }
+
+  .toast{
+    position:fixed; bottom:22px; left:50%; transform:translateX(-50%) translateY(20px);
+    background:var(--panel-2); border:1px solid var(--border);
+    color:var(--text); padding:11px 18px; border-radius:8px;
+    font-size:0.85rem; opacity:0; pointer-events:none;
+    transition:opacity .2s ease, transform .2s ease;
+    z-index:200;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand"><span class="brand-dot"></span>ছবিঘর</div>
+    <div class="top-actions">
+      <button class="btn btn-primary btn-sm" id="geoBtnTop">Image SEO করুন →</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="sprockets">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="badge">সব প্রসেসিং আপনার ব্রাউজারেই হয় — কোনো ছবি সার্ভারে যায় না</div>
+    <h1 class="headline">যেকোনো ফরম্যাট, <em>এক ঘরেই</em></h1>
+    <p class="sub">ছবি রূপান্তর করুন যেকোনো ফরম্যাট থেকে যেকোনো ফরম্যাটে, মান ঠিক রেখে কম্প্রেস করুন, আর এক ক্লিকে এনহ্যান্স করুন — পুরোটাই আপনার ব্রাউজারের ভেতরে।</p>
+  </section>
+
+  <section class="dropzone-wrap">
+    <div class="dropzone" id="dropzone">
+      <div class="icon">⇪</div>
+      <p>এখানে ছবি ছেড়ে দিন, বা ক্লিক করে বেছে নিন</p>
+      <div class="hint">PNG · JPG · WEBP · BMP · GIF · SVG সমর্থিত — একসাথে একাধিক ছবি নেওয়া যায়</div>
+      <input type="file" id="fileInput" accept="image/*" multiple>
+    </div>
+  </section>
+
+  <section class="toolbar" id="toolbar" style="display:none;">
+    <div class="toolbar-left">
+      <span class="count" id="fileCount">০টি ছবি</span>
+      <select class="mini" id="bulkFormat">
+        <option value="">সব ফরম্যাট সেট করুন…</option>
+        <option value="jpeg">JPG করুন</option>
+        <option value="png">PNG করুন</option>
+        <option value="webp">WEBP করুন</option>
+        <option value="bmp">BMP করুন</option>
+        <option value="ico">ICO করুন</option>
+      </select>
+    </div>
+    <div class="toolbar-left">
+      <button class="btn btn-sm" id="clearAllBtn">সব মুছুন</button>
+      <button class="btn btn-sm btn-primary" id="zipBtn" disabled>সব ZIP ডাউনলোড</button>
+    </div>
+  </section>
+
+  <div class="cards" id="cards"></div>
+  <div class="empty" id="emptyState">এখনো কোনো ছবি যোগ করা হয়নি।</div>
+
+  <section class="geo-section">
+    <div class="geo-card">
+      <div class="left">
+        <h3>ছবি এখন সার্চ ইঞ্জিনের জন্য রেডি তো?</h3>
+        <p>ছবি ডাউনলোড করার পর Image SEO Tool দিয়ে অল্ট টেক্সট, ফাইলনেম ও মেটাডেটা অপটিমাইজ করে নিন।</p>
+      </div>
+      <div class="right">
+        <button class="btn btn-primary" id="geoBtnBottom">Image SEO করুন →</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>ছবিঘর — স্থানীয়ভাবে চলে, কোনো ছবি আপলোড হয় না, সব রূপান্তর আপনার ডিভাইসেই ঘটে।</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ============ Geo-tag / Image SEO tool button ============ */
+  const IMAGE_SEO_URL = "https://geotagging-tool-15g03n8jz-asdawd.vercel.app/";
+
+  function goToSite(){
+    window.open(IMAGE_SEO_URL, "_blank", "noopener");
+  }
+  document.getElementById("geoBtnTop").addEventListener("click", goToSite);
+  document.getElementById("geoBtnBottom").addEventListener("click", goToSite);
+
+  /* ============ Toast ============ */
+  let toastTimer = null;
+  function showToast(msg){
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=> t.classList.remove("show"), 2200);
+  }
+
+  /* ============ State ============ */
+  let entries = []; // {id, file, img, name, baseName, originalSize, settings, outputBlob, outputUrl, canvasEl}
+  let idCounter = 0;
+
+  const cardsEl = document.getElementById("cards");
+  const emptyState = document.getElementById("emptyState");
+  const toolbar = document.getElementById("toolbar");
+  const fileCount = document.getElementById("fileCount");
+  const zipBtn = document.getElementById("zipBtn");
+
+  const FORMAT_LABELS = { jpeg:"JPG", png:"PNG", webp:"WEBP", bmp:"BMP", ico:"ICO" };
+  const FORMAT_EXT = { jpeg:"jpg", png:"png", webp:"webp", bmp:"bmp", ico:"ico" };
+
+  function humanSize(bytes){
+    if(bytes < 1024) return bytes + " B";
+    if(bytes < 1024*1024) return (bytes/1024).toFixed(1) + " KB";
+    return (bytes/1024/1024).toFixed(2) + " MB";
+  }
+
+  function guessFormatFromMime(mime){
+    if(!mime) return "png";
+    if(mime.includes("jpeg") || mime.includes("jpg")) return "jpeg";
+    if(mime.includes("webp")) return "webp";
+    if(mime.includes("bmp")) return "bmp";
+    return "png";
+  }
+
+  /* ============ File intake ============ */
+  const dropzone = document.getElementById("dropzone");
+  const fileInput = document.getElementById("fileInput");
+
+  dropzone.addEventListener("click", ()=> fileInput.click());
+  fileInput.addEventListener("change", (e)=> handleFiles(e.target.files));
+
+  ["dragenter","dragover"].forEach(evt=>{
+    dropzone.addEventListener(evt, (e)=>{ e.preventDefault(); dropzone.classList.add("drag"); });
+  });
+  ["dragleave","drop"].forEach(evt=>{
+    dropzone.addEventListener(evt, (e)=>{ e.preventDefault(); dropzone.classList.remove("drag"); });
+  });
+  dropzone.addEventListener("drop", (e)=>{
+    if(e.dataTransfer && e.dataTransfer.files) handleFiles(e.dataTransfer.files);
+  });
+
+  function handleFiles(fileList){
+    const files = Array.from(fileList).filter(f => f.type.startsWith("image/") || /\.(svg|bmp|gif|webp|ico)$/i.test(f.name));
+    if(files.length === 0) return;
+    files.forEach(addFile);
+  }
+
+  function addFile(file){
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = function(){
+      const id = "img_" + (++idCounter);
+      const baseName = file.name.replace(/\.[^.]+$/, "");
+      const entry = {
+        id, file, img,
+        originalImg: img,
+        originalUrl: url,
+        bgUrl: null,
+        bgRemoved: false,
+        name: file.name,
+        baseName,
+        originalSize: file.size,
+        settings: {
+          format: guessFormatFromMime(file.type),
+          quality: 82,
+          resizeMax: "",
+          brightness: 100,
+          contrast: 100,
+          saturate: 100,
+          sharpen: 0
+        },
+        outputBlob: null,
+        outputUrl: null,
+        busy: false
+      };
+      entries.push(entry);
+      renderCard(entry);
+      updateToolbar();
+      processEntry(entry);
+    };
+    img.onerror = function(){
+      showToast(file.name + " পড়া যায়নি");
+      URL.revokeObjectURL(url);
+    };
+    img.src = url;
+  }
+
+  function updateToolbar(){
+    toolbar.style.display = entries.length ? "flex" : "none";
+    emptyState.style.display = entries.length ? "none" : "block";
+    fileCount.textContent = entries.length + "টি ছবি";
+    zipBtn.disabled = !entries.some(e => e.outputBlob);
+  }
+
+  function removeEntry(id){
+    const idx = entries.findIndex(e => e.id === id);
+    if(idx === -1) return;
+    const e = entries[idx];
+    if(e.outputUrl) URL.revokeObjectURL(e.outputUrl);
+    if(e.originalUrl) URL.revokeObjectURL(e.originalUrl);
+    if(e.bgUrl) URL.revokeObjectURL(e.bgUrl);
+    entries.splice(idx,1);
+    const card = document.getElementById("card_" + id);
+    if(card) card.remove();
+    updateToolbar();
+  }
+
+  document.getElementById("clearAllBtn").addEventListener("click", function(){
+    entries.forEach(e => {
+      if(e.outputUrl) URL.revokeObjectURL(e.outputUrl);
+      if(e.originalUrl) URL.revokeObjectURL(e.originalUrl);
+      if(e.bgUrl) URL.revokeObjectURL(e.bgUrl);
+    });
+    entries = [];
+    cardsEl.innerHTML = "";
+    updateToolbar();
+  });
+
+  document.getElementById("bulkFormat").addEventListener("change", function(e){
+    const val = e.target.value;
+    if(!val) return;
+    entries.forEach(entry => {
+      entry.settings.format = val;
+      const sel = document.querySelector('#card_' + entry.id + ' .format-select');
+      if(sel) sel.value = val;
+      syncQualityDisabled(entry);
+      processEntry(entry);
+    });
+    e.target.value = "";
+  });
+
+  /* ============ Card rendering ============ */
+  function renderCard(entry){
+    const card = document.createElement("div");
+    card.className = "card";
+    card.id = "card_" + entry.id;
+
+    card.innerHTML = `
+      <div class="card-top">
+        <div class="thumb"><img src="${entry.img.src}" alt=""></div>
+        <div class="card-info">
+          <div class="name">${escapeHtml(entry.name)}</div>
+          <div class="meta-row">
+            <span>${entry.img.naturalWidth}×${entry.img.naturalHeight}</span>
+            <span>${humanSize(entry.originalSize)}</span>
+            <span class="arrow">→</span>
+            <span class="new-size" data-role="newsize">…</span>
+            <span class="saved" data-role="saved"></span>
+          </div>
+        </div>
+        <button class="card-close" data-role="close" title="সরান">✕</button>
+      </div>
+      <div class="card-body">
+        <div class="section-label">রূপান্তর</div>
+        <div class="field">
+          <label>ফরম্যাট</label>
+          <select class="format-select">
+            <option value="jpeg">JPG</option>
+            <option value="png">PNG</option>
+            <option value="webp">WEBP</option>
+            <option value="bmp">BMP</option>
+            <option value="ico">ICO</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>সর্বোচ্চ প্রস্থ (px, ফাঁকা = আসল)</label>
+          <input type="number" class="resize-input" min="1" placeholder="যেমন 1600">
+        </div>
+
+        <div class="section-label">কম্প্রেশন</div>
+        <div class="field" style="grid-column:1 / -1;">
+          <label>মান (Quality) <span class="val quality-val">82%</span></label>
+          <input type="range" class="quality-range" min="10" max="100" value="82">
+        </div>
+
+        <div class="section-label">এনহ্যান্স</div>
+        <div class="field">
+          <label>ব্রাইটনেস <span class="val brightness-val">100%</span></label>
+          <input type="range" class="brightness-range" min="50" max="150" value="100">
+        </div>
+        <div class="field">
+          <label>কনট্রাস্ট <span class="val contrast-val">100%</span></label>
+          <input type="range" class="contrast-range" min="50" max="150" value="100">
+        </div>
+        <div class="field">
+          <label>স্যাচুরেশন <span class="val saturate-val">100%</span></label>
+          <input type="range" class="saturate-range" min="0" max="200" value="100">
+        </div>
+        <div class="field">
+          <label>শার্পেন <span class="val sharpen-val">0%</span></label>
+          <input type="range" class="sharpen-range" min="0" max="100" value="0">
+        </div>
+      </div>
+      <div class="card-actions">
+        <span class="status" data-role="status">প্রস্তুত হচ্ছে…</span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-sm" data-role="removebg" title="প্রথমবার ব্যবহারে ইন্টারনেট থেকে একটি ছোট AI মডেল লোড হবে">ব্যাকগ্রাউন্ড রিমুভ</button>
+          <button class="btn btn-sm" data-role="reset">রিসেট</button>
+          <button class="btn btn-sm btn-primary" data-role="download" disabled>ডাউনলোড</button>
+        </div>
+      </div>
+    `;
+
+    cardsEl.appendChild(card);
+
+    const els = {
+      format: card.querySelector(".format-select"),
+      resize: card.querySelector(".resize-input"),
+      quality: card.querySelector(".quality-range"),
+      qualityVal: card.querySelector(".quality-val"),
+      brightness: card.querySelector(".brightness-range"),
+      brightnessVal: card.querySelector(".brightness-val"),
+      contrast: card.querySelector(".contrast-range"),
+      contrastVal: card.querySelector(".contrast-val"),
+      saturate: card.querySelector(".saturate-range"),
+      saturateVal: card.querySelector(".saturate-val"),
+      sharpen: card.querySelector(".sharpen-range"),
+      sharpenVal: card.querySelector(".sharpen-val"),
+      status: card.querySelector('[data-role="status"]'),
+      download: card.querySelector('[data-role="download"]'),
+      reset: card.querySelector('[data-role="reset"]'),
+      removebg: card.querySelector('[data-role="removebg"]'),
+      close: card.querySelector('[data-role="close"]'),
+      newsize: card.querySelector('[data-role="newsize"]'),
+      saved: card.querySelector('[data-role="saved"]'),
+      thumbImg: card.querySelector('.thumb img')
+    };
+    entry._els = els;
+    els.format.value = entry.settings.format;
+    syncQualityDisabled(entry);
+
+    let debounceTimer = null;
+    function debounceProcess(){
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(()=> processEntry(entry), 250);
+    }
+
+    els.format.addEventListener("change", ()=>{
+      entry.settings.format = els.format.value;
+      syncQualityDisabled(entry);
+      if(entry.bgRemoved && (entry.settings.format === "jpeg" || entry.settings.format === "bmp")){
+        showToast("এই ফরম্যাটে স্বচ্ছতা থাকবে না, ফাঁকা জায়গা কালো দেখাবে");
+      }
+      processEntry(entry);
+    });
+    els.resize.addEventListener("input", ()=>{
+      entry.settings.resizeMax = els.resize.value ? parseInt(els.resize.value,10) : "";
+      debounceProcess();
+    });
+    els.quality.addEventListener("input", ()=>{
+      entry.settings.quality = parseInt(els.quality.value,10);
+      els.qualityVal.textContent = entry.settings.quality + "%";
+      debounceProcess();
+    });
+    els.brightness.addEventListener("input", ()=>{
+      entry.settings.brightness = parseInt(els.brightness.value,10);
+      els.brightnessVal.textContent = entry.settings.brightness + "%";
+      debounceProcess();
+    });
+    els.contrast.addEventListener("input", ()=>{
+      entry.settings.contrast = parseInt(els.contrast.value,10);
+      els.contrastVal.textContent = entry.settings.contrast + "%";
+      debounceProcess();
+    });
+    els.saturate.addEventListener("input", ()=>{
+      entry.settings.saturate = parseInt(els.saturate.value,10);
+      els.saturateVal.textContent = entry.settings.saturate + "%";
+      debounceProcess();
+    });
+    els.sharpen.addEventListener("input", ()=>{
+      entry.settings.sharpen = parseInt(els.sharpen.value,10);
+      els.sharpenVal.textContent = entry.settings.sharpen + "%";
+      debounceProcess();
+    });
+    els.reset.addEventListener("click", ()=>{
+      entry.settings = { format: entry.settings.format, quality:82, resizeMax:"", brightness:100, contrast:100, saturate:100, sharpen:0 };
+      els.resize.value = ""; els.quality.value = 82; els.qualityVal.textContent="82%";
+      els.brightness.value = 100; els.brightnessVal.textContent="100%";
+      els.contrast.value = 100; els.contrastVal.textContent="100%";
+      els.saturate.value = 100; els.saturateVal.textContent="100%";
+      els.sharpen.value = 0; els.sharpenVal.textContent="0%";
+      if(entry.bgRemoved){
+        entry.img = entry.originalImg;
+        entry.bgRemoved = false;
+        els.thumbImg.src = entry.originalUrl;
+        els.removebg.textContent = "ব্যাকগ্রাউন্ড রিমুভ";
+      }
+      processEntry(entry);
+    });
+    els.close.addEventListener("click", ()=> removeEntry(entry.id));
+    els.download.addEventListener("click", ()=> downloadEntry(entry));
+    els.removebg.addEventListener("click", ()=> removeBackgroundForEntry(entry));
+  }
+
+  function syncQualityDisabled(entry){
+    const els = entry._els;
+    const lossy = entry.settings.format === "jpeg" || entry.settings.format === "webp";
+    els.quality.disabled = !lossy;
+  }
+
+  function escapeHtml(str){
+    const d = document.createElement("div");
+    d.textContent = str;
+    return d.innerHTML;
+  }
+
+  /* ============ Background removal (client-side AI, model loaded on first use) ============ */
+  const BG_REMOVAL_CDN = "https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm";
+  let bgRemovalModulePromise = null;
+  function loadBgRemoval(){
+    if(!bgRemovalModulePromise) bgRemovalModulePromise = import(BG_REMOVAL_CDN);
+    return bgRemovalModulePromise;
+  }
+
+  async function removeBackgroundForEntry(entry){
+    const els = entry._els;
+    if(entry.busy) return;
+    const prevLabel = els.removebg.textContent;
+    els.removebg.disabled = true;
+    els.removebg.textContent = "মডেল লোড হচ্ছে…";
+    els.status.textContent = "ব্যাকগ্রাউন্ড রিমুভ প্রস্তুত হচ্ছে… (প্রথমবার একটু সময় লাগতে পারে)";
+    els.status.className = "status busy";
+    try{
+      const mod = await loadBgRemoval();
+      const removeBackground = mod.removeBackground || mod.default;
+      if(typeof removeBackground !== "function") throw new Error("removeBackground not found");
+      els.removebg.textContent = "প্রসেস হচ্ছে…";
+      const resultBlob = await removeBackground(entry.file);
+      const url = URL.createObjectURL(resultBlob);
+      const newImg = new Image();
+      await new Promise((resolve, reject)=>{
+        newImg.onload = resolve;
+        newImg.onerror = reject;
+        newImg.src = url;
+      });
+      if(entry.bgUrl) URL.revokeObjectURL(entry.bgUrl);
+      entry.img = newImg;
+      entry.bgUrl = url;
+      entry.bgRemoved = true;
+      els.thumbImg.src = url;
+      if(entry.settings.format === "jpeg" || entry.settings.format === "bmp"){
+        entry.settings.format = "png";
+        els.format.value = "png";
+        syncQualityDisabled(entry);
+        showToast("স্বচ্ছতা রাখার জন্য ফরম্যাট PNG করা হলো");
+      }
+      els.removebg.textContent = "✓ রিমুভড — আবার করুন";
+      els.removebg.disabled = false;
+      processEntry(entry);
+    }catch(err){
+      console.error(err);
+      showToast("ব্যাকগ্রাউন্ড রিমুভ ব্যর্থ হয়েছে, ইন্টারনেট সংযোগ পরীক্ষা করুন");
+      els.status.textContent = "ব্যর্থ হয়েছে";
+      els.status.className = "status";
+      els.removebg.textContent = prevLabel;
+      els.removebg.disabled = false;
+    }
+  }
+
+  /* ============ Processing pipeline ============ */
+  function applySharpen(ctx, w, h, amount){
+    if(amount <= 0) return;
+    const imgData = ctx.getImageData(0,0,w,h);
+    const src = imgData.data;
+    const out = new Uint8ClampedArray(src);
+    const kernel = [0,-1,0, -1,5,-1, 0,-1,0];
+    const k = amount;
+    for(let y=1; y<h-1; y++){
+      for(let x=1; x<w-1; x++){
+        for(let c=0; c<3; c++){
+          let sum = 0, ki = 0;
+          for(let ky=-1; ky<=1; ky++){
+            for(let kx=-1; kx<=1; kx++){
+              sum += src[((y+ky)*w+(x+kx))*4 + c] * kernel[ki++];
+            }
+          }
+          const idx = (y*w+x)*4 + c;
+          const sharpened = Math.min(255, Math.max(0, sum));
+          out[idx] = src[idx]*(1-k) + sharpened*k;
+        }
+      }
+    }
+    imgData.data.set(out);
+    ctx.putImageData(imgData, 0, 0);
+  }
+
+  function buildCanvas(entry){
+    const img = entry.img;
+    let w = img.naturalWidth, h = img.naturalHeight;
+    const maxW = entry.settings.resizeMax;
+    if(maxW && Math.max(w,h) > maxW){
+      const scale = maxW / Math.max(w,h);
+      w = Math.max(1, Math.round(w*scale));
+      h = Math.max(1, Math.round(h*scale));
+    }
+    const canvas = document.createElement("canvas");
+    canvas.width = w; canvas.height = h;
+    const ctx = canvas.getContext("2d");
+    const s = entry.settings;
+    ctx.filter = `brightness(${s.brightness}%) contrast(${s.contrast}%) saturate(${s.saturate}%)`;
+    ctx.drawImage(img, 0, 0, w, h);
+    ctx.filter = "none";
+    if(s.sharpen > 0) applySharpen(ctx, w, h, s.sharpen/100);
+    return canvas;
+  }
+
+  function canvasToBMPBlob(canvas){
+    const w = canvas.width, h = canvas.height;
+    const ctx = canvas.getContext("2d");
+    const imgData = ctx.getImageData(0,0,w,h).data;
+    const rowSize = Math.floor((24*w + 31)/32) * 4;
+    const pixelArraySize = rowSize * h;
+    const fileSize = 54 + pixelArraySize;
+    const buffer = new ArrayBuffer(fileSize);
+    const dv = new DataView(buffer);
+    dv.setUint8(0, 0x42); dv.setUint8(1, 0x4D);
+    dv.setUint32(2, fileSize, true);
+    dv.setUint32(6, 0, true);
+    dv.setUint32(10, 54, true);
+    dv.setUint32(14, 40, true);
+    dv.setInt32(18, w, true);
+    dv.setInt32(22, h, true);
+    dv.setUint16(26, 1, true);
+    dv.setUint16(28, 24, true);
+    dv.setUint32(30, 0, true);
+    dv.setUint32(34, pixelArraySize, true);
+    dv.setInt32(38, 2835, true);
+    dv.setInt32(42, 2835, true);
+    dv.setUint32(46, 0, true);
+    dv.setUint32(50, 0, true);
+    let offset = 54;
+    for(let y=h-1; y>=0; y--){
+      for(let x=0; x<w; x++){
+        const idx = (y*w+x)*4;
+        dv.setUint8(offset++, imgData[idx+2]);
+        dv.setUint8(offset++, imgData[idx+1]);
+        dv.setUint8(offset++, imgData[idx]);
+      }
+      const pad = rowSize - w*3;
+      for(let p=0; p<pad; p++) dv.setUint8(offset++, 0);
+    }
+    return new Blob([buffer], { type: "image/bmp" });
+  }
+
+  function canvasToICOBlob(canvas){
+    return new Promise((resolve)=>{
+      canvas.toBlob(async (pngBlob)=>{
+        const pngBuf = await pngBlob.arrayBuffer();
+        const w = canvas.width >= 256 ? 0 : canvas.width;
+        const h = canvas.height >= 256 ? 0 : canvas.height;
+        const headerSize = 22;
+        const buffer = new ArrayBuffer(headerSize + pngBuf.byteLength);
+        const dv = new DataView(buffer);
+        dv.setUint16(0, 0, true);
+        dv.setUint16(2, 1, true);
+        dv.setUint16(4, 1, true);
+        dv.setUint8(6, w);
+        dv.setUint8(7, h);
+        dv.setUint8(8, 0);
+        dv.setUint8(9, 0);
+        dv.setUint16(10, 1, true);
+        dv.setUint16(12, 32, true);
+        dv.setUint32(14, pngBuf.byteLength, true);
+        dv.setUint32(18, headerSize, true);
+        new Uint8Array(buffer, headerSize).set(new Uint8Array(pngBuf));
+        resolve(new Blob([buffer], { type: "image/x-icon" }));
+      }, "image/png");
+    });
+  }
+
+  function encodeCanvas(canvas, format, quality){
+    if(format === "bmp") return Promise.resolve(canvasToBMPBlob(canvas));
+    if(format === "ico") return canvasToICOBlob(canvas);
+    const mime = format === "jpeg" ? "image/jpeg" : format === "webp" ? "image/webp" : "image/png";
+    const q = (format === "jpeg" || format === "webp") ? Math.min(1, Math.max(0.05, quality/100)) : undefined;
+    return new Promise((resolve)=>{
+      canvas.toBlob((blob)=> resolve(blob), mime, q);
+    });
+  }
+
+  let processCounter = 0;
+  function processEntry(entry){
+    const myToken = ++processCounter;
+    entry._token = myToken;
+    entry.busy = true;
+    const els = entry._els;
+    els.status.textContent = "প্রসেস হচ্ছে…";
+    els.status.className = "status busy";
+    els.download.disabled = true;
+
+    // yield to browser so slider stays responsive
+    setTimeout(()=>{
+      if(entry._token !== myToken) return;
+      try{
+        const canvas = buildCanvas(entry);
+        encodeCanvas(canvas, entry.settings.format, entry.settings.quality).then((blob)=>{
+          if(entry._token !== myToken) return;
+          if(entry.outputUrl) URL.revokeObjectURL(entry.outputUrl);
+          entry.outputBlob = blob;
+          entry.outputUrl = URL.createObjectURL(blob);
+          entry.busy = false;
+          els.status.textContent = "প্রস্তুত ✓";
+          els.status.className = "status ready";
+          els.download.disabled = false;
+          els.newsize.textContent = humanSize(blob.size);
+          const diffPct = Math.round((1 - blob.size/entry.originalSize) * 100);
+          els.saved.textContent = diffPct > 0 ? `(−${diffPct}%)` : (diffPct < 0 ? `(+${-diffPct}%)` : "");
+          updateToolbar();
+        });
+      }catch(err){
+        els.status.textContent = "ব্যর্থ হয়েছে";
+        els.status.className = "status";
+        console.error(err);
+      }
+    }, 10);
+  }
+
+  function downloadEntry(entry){
+    if(!entry.outputBlob) return;
+    const ext = FORMAT_EXT[entry.settings.format];
+    const a = document.createElement("a");
+    a.href = entry.outputUrl;
+    a.download = entry.baseName + "." + ext;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+
+  /* ============ ZIP export (stored, no compression) ============ */
+  function makeCRCTable(){
+    const table = [];
+    for(let n=0; n<256; n++){
+      let c = n;
+      for(let k=0; k<8; k++){
+        c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      }
+      table[n] = c;
+    }
+    return table;
+  }
+  const CRC_TABLE = makeCRCTable();
+  function crc32(bytes){
+    let crc = 0 ^ (-1);
+    for(let i=0; i<bytes.length; i++){
+      crc = (crc >>> 8) ^ CRC_TABLE[(crc ^ bytes[i]) & 0xFF];
+    }
+    return (crc ^ (-1)) >>> 0;
+  }
+
+  async function createZip(files){
+    const encoder = new TextEncoder();
+    const localParts = [];
+    const centralParts = [];
+    let offset = 0;
+    const now = new Date();
+    const dosTime = ((now.getHours()<<11) | (now.getMinutes()<<5) | Math.floor(now.getSeconds()/2)) & 0xFFFF;
+    const dosDate = (((now.getFullYear()-1980)<<9) | ((now.getMonth()+1)<<5) | now.getDate()) & 0xFFFF;
+
+    for(const f of files){
+      const nameBytes = encoder.encode(f.name);
+      const data = new Uint8Array(await f.blob.arrayBuffer());
+      const crc = crc32(data);
+
+      const lh = new DataView(new ArrayBuffer(30));
+      lh.setUint32(0, 0x04034b50, true);
+      lh.setUint16(4, 20, true);
+      lh.setUint16(6, 0, true);
+      lh.setUint16(8, 0, true);
+      lh.setUint16(10, dosTime, true);
+      lh.setUint16(12, dosDate, true);
+      lh.setUint32(14, crc, true);
+      lh.setUint32(18, data.length, true);
+      lh.setUint32(22, data.length, true);
+      lh.setUint16(26, nameBytes.length, true);
+      lh.setUint16(28, 0, true);
+      localParts.push(new Uint8Array(lh.buffer), nameBytes, data);
+
+      const ch = new DataView(new ArrayBuffer(46));
+      ch.setUint32(0, 0x02014b50, true);
+      ch.setUint16(4, 20, true);
+      ch.setUint16(6, 20, true);
+      ch.setUint16(8, 0, true);
+      ch.setUint16(10, 0, true);
+      ch.setUint16(12, dosTime, true);
+      ch.setUint16(14, dosDate, true);
+      ch.setUint32(16, crc, true);
+      ch.setUint32(20, data.length, true);
+      ch.setUint32(24, data.length, true);
+      ch.setUint16(28, nameBytes.length, true);
+      ch.setUint16(30, 0, true);
+      ch.setUint16(32, 0, true);
+      ch.setUint16(34, 0, true);
+      ch.setUint16(36, 0, true);
+      ch.setUint32(38, 0, true);
+      ch.setUint32(42, offset, true);
+      centralParts.push(new Uint8Array(ch.buffer), nameBytes);
+
+      offset += 30 + nameBytes.length + data.length;
+    }
+
+    const centralSize = centralParts.reduce((a,b)=> a + b.length, 0);
+    const centralOffset = offset;
+    const end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054b50, true);
+    end.setUint16(4, 0, true);
+    end.setUint16(6, 0, true);
+    end.setUint16(8, files.length, true);
+    end.setUint16(10, files.length, true);
+    end.setUint32(12, centralSize, true);
+    end.setUint32(16, centralOffset, true);
+    end.setUint16(20, 0, true);
+
+    return new Blob([...localParts, ...centralParts, new Uint8Array(end.buffer)], { type: "application/zip" });
+  }
+
+  zipBtn.addEventListener("click", async ()=>{
+    const ready = entries.filter(e => e.outputBlob);
+    if(ready.length === 0) return;
+    zipBtn.disabled = true;
+    zipBtn.textContent = "তৈরি হচ্ছে…";
+    const usedNames = new Set();
+    const files = ready.map(e => {
+      const ext = FORMAT_EXT[e.settings.format];
+      let name = e.baseName + "." + ext;
+      let n = 1;
+      while(usedNames.has(name)){ name = e.baseName + "_" + (n++) + "." + ext; }
+      usedNames.add(name);
+      return { name, blob: e.outputBlob };
+    });
+    const zipBlob = await createZip(files);
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(zipBlob);
+    a.download = "chhobighor_images.zip";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    zipBtn.textContent = "সব ZIP ডাউনলোড";
+    zipBtn.disabled = false;
+    showToast("ZIP ডাউনলোড শুরু হয়েছে");
+  });
+
+})();
+</script>
+</body>
+</html>
